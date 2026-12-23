@@ -1,0 +1,18 @@
+baseURL = "https://example.org/"
+locale = "es-AR"
+defaultContentLanguage = "es"
+title = "BO&C Consultora gastronómica"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+
+[params]
+  description = "Estudio de asesores gastronómicos. Consultoría para negocios gastronómicos con resultados medibles."
+
+  # Canales de contacto: completalos cuando estén activos.
+  # Mientras estén vacíos, la sección Contacto muestra "Próximamente".
+  whatsapp = ""   # solo números con código de país, ej: "5491112345678"
+  email = "proyectil.contacto@gmail.com"      # ej: "hola@proyectil.com.ar"
+  instagram = "boc.gastronomia"  # usuario sin @
+  linkedin = ""  # dirección completa del perfil, ej: "https://www.linkedin.com/company/proyectil"
+  # Email que recibe los mensajes del formulario de contacto.
+  # Mientras esté vacío, el formulario no se muestra.
+  formulario = "proyectil.contacto@gmail.com"

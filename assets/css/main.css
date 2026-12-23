@@ -1,0 +1,225 @@
+/* ==========================================================
+   IDENTIDAD BO&C CONSULTORA GASTRONÓMICA
+   Colores y tipografía se cambian en este bloque.
+   ========================================================== */
+:root {
+  /* Paleta página 30 */
+  --blanco: #f2f1e7;          /* off white: fondo claro */
+  --negro: #0c0c0c;           /* texto, líneas y pie */
+  --inicio: #352531;          /* violeta: Inicio */
+  --servicios: #9c4730;       /* naranja: Servicios */
+  --metodo: #352531;          /* violeta: Nuestro método */
+  --contacto: #5e4527;        /* ocre: Contacto */
+  --socio-1: #9c4730;         /* tarjeta de cada socio */
+  --socio-2: #5e4527;
+  --socio-3: #352531;
+
+  --fuente: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --ancho: 1200px;
+  --linea: 1.5px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: var(--fuente);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-weight: 600; margin: 0; line-height: 1.15; letter-spacing: -.01em; }
+p { margin: 0; }
+a { color: inherit; }
+svg { display: block; }
+.wrap { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+.mono { font-size: .95rem; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Encabezado */
+.header { position: sticky; top: 0; z-index: 10; background: var(--blanco); border-bottom: var(--linea) solid var(--negro); }
+.header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand .isologo { height: 54px; width: auto; }
+.nav { display: flex; gap: 28px; font-weight: 600; font-size: .95rem; }
+.nav a { text-decoration: none; padding: 10px 0; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 600px) { .nav a:not(.nav__cta) { display: none; } }
+
+/* Botones */
+.btn, .tab {
+  display: inline-block;
+  font: 600 1rem/1.2 var(--fuente);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 14px 28px;
+  border: var(--linea) solid currentColor;
+  border-radius: 999px;
+  transition: background .15s, color .15s;
+}
+.btn { background: var(--negro); color: var(--blanco); border-color: var(--negro); }
+.btn:hover { background: transparent; color: var(--negro); }
+
+/* Inicio */
+.hero { background: var(--inicio); color: var(--blanco); padding: 56px 0; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); display: flex; }
+.hero .wrap { display: flex; flex-direction: column; gap: 40px; }
+.hero .marca, .hero__bottom { margin-top: auto; }
+.hero__top { font-weight: 600; font-size: clamp(1.05rem, 1.9vw, 1.5rem); line-height: 1.3; letter-spacing: -.01em; max-width: 30em; text-wrap: balance; }
+.hero__bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+/* Marca: isologo + nombre */
+.marca { display: flex; align-items: flex-end; gap: 24px; }
+.marca .nombre { width: 100%; height: auto; }
+.marca--chica { margin-top: 88px; }
+.marca--chica .nombre { width: 250px; }
+
+/* Franjas de color */
+.band { padding: 96px 0; }
+.band--metodo { background: var(--metodo); color: var(--blanco); }
+.band--servicios { background: var(--servicios); color: var(--blanco); }
+.band--contacto { background: var(--contacto); color: var(--blanco); }
+:is(.hero, .band--contacto) .btn { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
+:is(.hero, .band--contacto) .btn:hover, .band--contacto .btn--line { background: transparent; color: var(--blanco); }
+.band--contacto .btn--line:hover { background: var(--blanco); color: var(--negro); }
+@media (max-width: 640px) { .band { padding: 72px 0; } }
+
+.titulo { font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -.02em; line-height: 1.05; }
+.label { margin: 0 0 14px; font-weight: 600; }
+.band h2 + .label { margin-top: 40px; }
+.lead { max-width: 44em; font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
+.sub { margin-top: 12px; font-size: clamp(1rem, 1.6vw, 1.15rem); }
+
+/* Nosotros */
+#nosotros { padding-bottom: 48px; }
+.nosotros__intro { margin-top: 40px; }
+.equipo { list-style: none; padding: 0; margin: 56px 0 0; display: grid; gap: 0 40px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .equipo { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .equipo { grid-template-columns: repeat(3, 1fr); } }
+.persona { display: flex; flex-direction: column; padding-bottom: 48px; }
+/* Tarjeta: diagrama del socio; al pasar el cursor aparece la foto en blanco y negro */
+.persona__tarjeta { container-type: inline-size; cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; display: flex; flex-direction: column; aspect-ratio: 4 / 5; overflow: hidden; background: var(--socio-1); color: var(--blanco); }
+.persona:nth-child(2) .persona__tarjeta { background: var(--socio-2); }
+.persona:nth-child(3) .persona__tarjeta { background: var(--socio-3); }
+.persona__tarjeta:focus-visible { outline-color: var(--negro); }
+.persona__diagrama { position: absolute; inset: 0; width: 100%; height: 100%; }
+.persona__datos { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding: 18px 18px 16px; font-weight: 600; font-size: 1.0625rem; line-height: 1.25; }
+.persona__datos h3 { font-size: 1.5rem; font-size: clamp(1.2rem, 6.7cqw, 2rem); line-height: 1.15; white-space: nowrap; }
+.persona__datos .logo-letras { width: 50px; height: auto; }
+.persona__datos p { grid-column: 1 / -1; margin-top: 2px; font-size: 1rem; }
+.persona__area { position: relative; flex: 1; min-height: 0; }
+.persona__foto { position: absolute; inset: 0; background: var(--negro); opacity: 0; transition: opacity .35s; }
+.persona__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1); }
+.persona:nth-child(3) .persona__foto img { object-position: 50% 70%; }
+.ver-foto .persona__foto, .persona__tarjeta:focus-visible .persona__foto { opacity: 1; }
+.persona__bio { margin-top: 20px; }
+.persona__link { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; text-decoration: none; }
+.persona__link:hover { text-decoration: underline; }
+
+/* Nuestro método: diagrama + pasos.
+   En pantallas anchas cada paso queda centrado debajo de su círculo. */
+.diagrama { width: 100%; height: auto; margin-top: 72px; stroke-width: 4px; }
+.diagrama__num { font: 600 20px var(--fuente); stroke: none; }
+.steps { list-style: none; padding: 0; margin: 0; }
+.step__num { display: block; font-weight: 600; font-size: 1.25rem; line-height: 1.15; }
+.step h3 { font-size: 1.25rem; margin-bottom: 8px; }
+@media (min-width: 900px) {
+  .steps { display: grid; margin-top: 24px; }
+  .step { grid-area: 1 / 1; width: 22%; margin-left: calc(var(--centro) - 11%); text-align: center; }
+  .step::before { content: ""; display: block; width: 4px; height: 110px; margin: 0 auto 24px; background: currentColor; }
+  .step:nth-child(1) { --centro: 11%; }
+  .step:nth-child(2) { --centro: 34.75%; }
+  .step:nth-child(3) { --centro: 58.1%; }
+  .step:nth-child(4) { --centro: 85.8%; }
+}
+@media (max-width: 899px) {
+  .diagrama { margin-top: 48px; stroke-width: 2.5px; }
+  .steps { margin-top: 48px; display: grid; gap: 28px; }
+  .step { display: grid; grid-template-columns: 48px 1fr; }
+  .step p { grid-column: 2; }
+}
+
+/* Servicios */
+.tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.tab { background: transparent; color: inherit; }
+.tab:hover { background: rgba(242, 241, 231, .15); }
+.tab[aria-selected="true"] { background: var(--blanco); border-color: var(--blanco); color: var(--negro); }
+.tab-panel[hidden] { display: none; }
+#servicios .titulo { font-size: clamp(2.3rem, 6.4vw, 4.8rem); }
+/* Servicios: lista en celulares; en pantallas más anchas, cada servicio es un círculo
+   y el último queda abierto, como la C del isologo. */
+.circulos { list-style: none; padding: 0; margin: 48px 0 0; }
+.circulo { border-top: var(--linea) solid currentColor; padding: 20px 0 32px; }
+.circulo svg { display: none; }
+.circulo h3 { font-size: 1.35rem; }
+.circulo p { margin-top: 8px; font-size: 1rem; }
+@media (min-width: 700px) {
+  .circulos { display: grid; grid-template-columns: 1fr 1fr; margin-top: 56px; }
+  .circulo { position: relative; aspect-ratio: 1; border: 0; padding: 0 12%; display: flex; flex-direction: column; justify-content: center; text-align: center; text-wrap: balance; }
+  .circulo svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke-width: 3px; }
+  .circulo h3 { padding: 0 5%; font-size: 1.3rem; }
+  .circulo p { font-size: .92rem; line-height: 1.4; }
+}
+@media (min-width: 1000px) {
+  .circulos { grid-template-columns: repeat(3, 1fr); }
+  .circulo h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+  .circulo p { font-size: clamp(.92rem, 1.25vw, 1rem); }
+}
+
+/* Capacitaciones: diagrama con un nombre en cada círculo */
+.capacitaciones { display: grid; gap: 48px; }
+.capa { container-type: inline-size; position: relative; width: 100%; max-width: 640px; margin: 0 auto; }
+.capa svg { width: 100%; height: auto; }
+.capa ul { list-style: none; margin: 0; padding: 0; }
+.capa li { position: absolute; left: var(--x); top: var(--y); width: var(--an); transform: translate(-50%, -50%); text-align: center; }
+.capa h3 { font-size: 12px; font-size: max(11.5px, 3.05cqw); line-height: 1.15; letter-spacing: 0; text-wrap: balance; }
+.capa li:nth-child(1) { --x: 35.15%; --y: 54.3%; --an: 43%; }
+.capa li:nth-child(1) h3 { font-size: 15px; font-size: max(14px, 3.9cqw); }
+.capa li:nth-child(2) { --x: 52.6%; --y: 16%; --an: 27%; }
+.capa li:nth-child(3) { --x: 69.6%; --y: 78.6%; --an: 27%; }
+.capa li:nth-child(4) { --x: 75.9%; --y: 37.2%; --an: 27%; }
+@media (min-width: 900px) { .capacitaciones { grid-template-columns: 1fr minmax(0, 640px); } }
+
+/* Contacto: isologo a la izquierda, título y formulario a la derecha */
+.contacto { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 24px; align-items: center; }
+.contacto .isologo { width: 100%; height: auto; }
+.contacto__datos { grid-column: 1 / -1; }
+@media (min-width: 640px) { .contacto { grid-template-columns: 180px minmax(0, 1fr); column-gap: 40px; } }
+@media (min-width: 900px) {
+  .contacto { grid-template-columns: 30% minmax(0, 1fr); column-gap: 72px; align-items: start; }
+  .contacto .isologo { grid-row: 1 / 3; }
+  .contacto__datos { grid-column: 2; }
+}
+.contact__big { font-size: clamp(1.9rem, 4.4vw, 3.2rem); letter-spacing: -.02em; line-height: 1.05; max-width: 18em; font-weight: 600; text-wrap: balance; }
+.contact__links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 56px; }
+.btn--icono { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; font-size: 1.4rem; line-height: 1; }
+
+/* Formulario */
+.form { margin-top: 48px; max-width: 980px; display: grid; gap: 28px 40px; grid-template-columns: 1fr 1fr; }
+.form__campo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.form__campo .mono { font-weight: 600; }
+.form__campo--ancho { grid-column: 1 / -1; }
+.form input, .form textarea, .form select {
+  font: inherit; font-size: 1.1rem; color: inherit; width: 100%;
+  background: transparent;
+  border: 0 solid currentColor; border-bottom-width: var(--linea);
+  border-radius: 0; padding: 8px 0;
+}
+.form select { cursor: pointer; }
+.form option { color: var(--negro); background: var(--blanco); }
+.form textarea { border-width: var(--linea); padding: 12px; resize: vertical; }
+.form input:focus, .form textarea:focus, .form select:focus { outline: none; background: rgba(242, 241, 231, .12); box-shadow: 0 2px 0 currentColor; }
+.form__trampa { position: absolute; left: -9999px; }
+.form__gracias { margin-top: 48px; }
+.form__gracias[hidden], .form[hidden] { display: none; }
+@media (max-width: 640px) { .form { grid-template-columns: 1fr; } }
+
+/* Pie */
+.footer { background: var(--negro); color: var(--blanco); padding: 28px 0; }
+.footer__row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.footer a { text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .tab, .persona__foto { transition: none; } }
